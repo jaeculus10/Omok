@@ -149,6 +149,206 @@ canvas{
   .board-shell{width:100%}
   .start-grid{grid-template-columns:1fr}
 }
+
+.character-box{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:72px;padding:7px 8px;border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  border:1px solid rgba(255,255,255,.08);
+}
+.character{
+  position:relative;width:64px;height:58px;flex:none;
+  filter:drop-shadow(0 6px 7px rgba(0,0,0,.28));
+}
+.character .head{
+  position:absolute;left:13px;top:5px;width:39px;height:38px;border-radius:48% 48% 44% 44%;
+  background:#ffd8b5;border:2px solid rgba(78,40,25,.35);
+}
+.character .hair{
+  position:absolute;left:11px;top:1px;width:43px;height:22px;border-radius:50% 50% 35% 35%;
+  background:#3b251d;
+}
+.character.white-player .hair{background:#8b552f}
+.character .eye{position:absolute;top:21px;width:5px;height:7px;border-radius:50%;background:#252020}
+.character .eye.left{left:25px}.character .eye.right{right:25px}
+.character .smile{
+  position:absolute;left:28px;top:31px;width:10px;height:5px;border-bottom:2px solid #a5574d;border-radius:50%;
+}
+.character .body{
+  position:absolute;left:10px;bottom:0;width:45px;height:23px;border-radius:14px 14px 8px 8px;
+  background:#29445f;border:2px solid rgba(255,255,255,.08);
+}
+.character.white-player .body{background:#ad6f55}
+.character .arm{
+  position:absolute;left:39px;top:39px;width:26px;height:8px;border-radius:8px;
+  background:#ffd8b5;transform:rotate(-13deg);transform-origin:left center;
+}
+.character .held-stone{
+  position:absolute;right:-3px;top:34px;width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#707680,#050608 72%);
+  box-shadow:0 2px 3px rgba(0,0,0,.4);
+}
+.character.white-player .held-stone{
+  background:radial-gradient(circle at 30% 24%,#fff,#d6ccbe 74%);
+  border:1px solid #aaa;
+}
+.character-text{font-size:11px;color:var(--muted);line-height:1.35}
+.character-text strong{display:block;color:#fff;font-size:12px;margin-bottom:2px}
+
+.timer-card{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:8px 10px;border-radius:13px;
+  background:rgba(72,216,255,.08);border:1px solid rgba(72,216,255,.23);
+}
+.timer-label{font-size:11px;color:#cfeaff;font-weight:900}
+.timer-value{font-size:24px;line-height:1;font-weight:1000;font-variant-numeric:tabular-nums}
+.timer-bar{
+  position:absolute;left:0;bottom:0;height:4px;width:100%;
+  background:linear-gradient(90deg,#47d8ff,#73efbb);
+  transform-origin:left center;transition:transform .25s linear,background .2s;
+}
+.timer-card.warning{
+  animation:timerPulse .65s infinite alternate;
+  border-color:#ff526f;background:rgba(255,50,80,.14);
+  box-shadow:0 0 22px rgba(255,50,80,.28);
+}
+.timer-card.warning .timer-value{color:#ff8b9e}
+.timer-card.warning .timer-bar{background:linear-gradient(90deg,#ff355d,#ff9a59)}
+@keyframes timerPulse{
+  from{box-shadow:0 0 8px rgba(255,50,80,.18)}
+  to{box-shadow:0 0 28px rgba(255,50,80,.5)}
+}
+
+
+.duplicate-warning{
+  animation:duplicateFlash .34s ease-in-out 4;
+  border-color:#ff355d !important;
+  background:rgba(255,38,76,.18) !important;
+  box-shadow:0 0 30px rgba(255,38,76,.6), inset 0 0 16px rgba(255,38,76,.18) !important;
+}
+.duplicate-warning .pair-input,
+.duplicate-warning .key,
+.duplicate-warning .place-btn{
+  border-color:#ff4968 !important;
+}
+@keyframes duplicateFlash{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.45)}
+}
+
+.duplicate-lamp{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:34px;
+  padding:6px 8px;
+  border-radius:10px;
+  color:#ffe7eb;
+  background:rgba(255,44,78,.16);
+  border:1px solid rgba(255,71,101,.58);
+  font-size:11px;
+  font-weight:1000;
+}
+.duplicate-lamp.show{
+  display:flex;
+  animation:lampBlink .45s ease-in-out 3;
+}
+.duplicate-lamp::before{
+  content:"";
+  width:10px;height:10px;border-radius:50%;
+  background:#ff3159;
+  box-shadow:0 0 12px #ff3159,0 0 22px rgba(255,49,89,.8);
+}
+@keyframes lampBlink{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
+}
+
+.victory-gentleman{
+  position:relative;
+  width:150px;height:145px;
+  margin:0 auto 4px;
+  filter:drop-shadow(0 13px 13px rgba(0,0,0,.32));
+}
+.victory-gentleman .vg-head{
+  position:absolute;left:49px;top:27px;width:53px;height:51px;
+  border-radius:48% 48% 44% 44%;
+  background:#ffd7b2;border:2px solid rgba(73,39,24,.34);
+}
+.victory-gentleman .vg-hair{
+  position:absolute;left:46px;top:20px;width:59px;height:29px;
+  border-radius:50% 50% 34% 34%;background:#33231d;
+}
+.victory-gentleman.white-win .vg-hair{background:#87512f}
+.victory-gentleman .vg-eye{
+  position:absolute;top:48px;width:6px;height:8px;border-radius:50%;background:#231e1c;
+}
+.victory-gentleman .vg-eye.left{left:64px}
+.victory-gentleman .vg-eye.right{right:64px}
+.victory-gentleman .vg-smile{
+  position:absolute;left:68px;top:62px;width:15px;height:7px;
+  border-bottom:3px solid #a34f49;border-radius:50%;
+}
+.victory-gentleman .vg-body{
+  position:absolute;left:38px;top:75px;width:76px;height:57px;
+  border-radius:20px 20px 11px 11px;background:#1d334e;
+  border:2px solid rgba(255,255,255,.1);
+}
+.victory-gentleman.white-win .vg-body{background:#9c624b}
+.victory-gentleman .vg-shirt{
+  position:absolute;left:65px;top:79px;width:21px;height:38px;
+  background:#f5f1e8;clip-path:polygon(0 0,100% 0,71% 100%,29% 100%);
+}
+.victory-gentleman .vg-bow{
+  position:absolute;left:62px;top:82px;width:27px;height:13px;
+}
+.victory-gentleman .vg-bow::before,
+.victory-gentleman .vg-bow::after{
+  content:"";position:absolute;top:0;width:14px;height:12px;background:#c73243;
+}
+.victory-gentleman .vg-bow::before{left:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+.victory-gentleman .vg-bow::after{right:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.victory-gentleman .vg-arm{
+  position:absolute;width:54px;height:12px;border-radius:10px;background:#ffd7b2;
+  transform-origin:8px 6px;
+}
+.victory-gentleman .vg-arm.left{
+  left:12px;top:83px;transform:rotate(30deg);
+}
+.victory-gentleman .vg-arm.right{
+  right:9px;top:72px;transform:rotate(-48deg);
+  animation:gentleWave .75s ease-in-out infinite alternate;
+}
+.victory-gentleman .vg-hand{
+  position:absolute;right:1px;top:23px;width:21px;height:21px;border-radius:50%;
+  background:#ffd7b2;box-shadow:0 0 0 2px rgba(73,39,24,.2);
+}
+.victory-gentleman .vg-stone{
+  position:absolute;left:13px;top:94px;width:25px;height:25px;border-radius:50%;
+  background:radial-gradient(circle at 30% 24%,#777e88,#050608 72%);
+  box-shadow:0 4px 6px rgba(0,0,0,.38);
+}
+.victory-gentleman.white-win .vg-stone{
+  background:radial-gradient(circle at 30% 24%,#fff,#d7ccbd 74%);
+  border:1px solid #aaa;
+}
+.victory-gentleman .vg-spark{
+  position:absolute;color:#ffd65a;font-size:22px;
+  animation:sparkFloat 1.1s ease-in-out infinite alternate;
+}
+.victory-gentleman .vg-spark.s1{left:17px;top:27px}
+.victory-gentleman .vg-spark.s2{right:9px;top:18px;animation-delay:.25s}
+.victory-gentleman .vg-spark.s3{right:21px;bottom:11px;animation-delay:.45s}
+@keyframes gentleWave{
+  from{transform:rotate(-53deg)}
+  to{transform:rotate(-35deg)}
+}
+@keyframes sparkFloat{
+  from{transform:translateY(2px) scale(.9);opacity:.7}
+  to{transform:translateY(-5px) scale(1.15);opacity:1}
+}
+
 </style>
 </head>
 <body>
@@ -177,13 +377,26 @@ canvas{
 
 <div class="app">
   <header class="topbar">
-    <div class="brand"><div class="logo">⚔️</div><div><h1>순서쌍 오목 대결</h1><div class="sub">왼쪽과 오른쪽 숫자패드 또는 키보드로 좌표를 입력하세요.</div></div></div>
+    <div class="brand"><div class="logo">⚔️</div><div><h1>순서쌍 오목 대결</h1><div class="sub">양쪽 숫자패드 또는 키보드로 입력하세요 · 한 수 제한 20초</div></div></div>
     <div class="range">좌표 범위 −10 ~ 10</div>
   </header>
 
   <main class="layout">
     <section class="panel team-panel black active" id="blackPanel">
       <div class="team-head"><div class="mini black"></div><div><div class="team-name" id="blackPanelName">흑돌 팀</div><div class="team-state" id="blackPanelState">현재 차례</div></div></div>
+      <div class="character-box">
+        <div class="character black-player" aria-hidden="true">
+          <div class="hair"></div><div class="head"></div>
+          <div class="eye left"></div><div class="eye right"></div><div class="smile"></div>
+          <div class="body"></div><div class="arm"></div><div class="held-stone"></div>
+        </div>
+        <div class="character-text"><strong>흑돌 기사</strong>신중하게 한 수!</div>
+      </div>
+      <div class="timer-card" id="blackTimerCard">
+        <div class="timer-label">남은 시간</div>
+        <div class="timer-value" id="blackTimer">20</div>
+        <div class="timer-bar" id="blackTimerBar"></div>
+      </div>
       <div class="turn-badge" id="blackBadge">흑돌 입력</div>
       <div class="pair-wrap"><div class="paren">(</div><input class="pair-input" id="blackInput" placeholder="2,3"><div class="paren">)</div></div>
       <button class="place-btn" id="blackPlace">돌 놓기</button>
@@ -195,6 +408,7 @@ canvas{
         <button class="key special" data-action="clear">C</button><button class="key special" data-action="back">⌫</button><button class="key enter" data-action="enter">입력</button>
       </div>
       <div class="msg" id="blackMsg">예: 2,3 또는 -4,5</div>
+      <div class="duplicate-lamp" id="blackDuplicateLamp">이미 돌이 있는 순서쌍입니다!</div>
       <div class="history-title">흑돌 착수 기록</div>
       <div class="history" id="blackHistory"><div class="history-empty">기록 없음</div></div>
       <div class="utility"><button id="undoBtn">↶ 무르기</button><button class="danger" id="newBtn">새 게임</button></div>
@@ -208,12 +422,37 @@ canvas{
       </div>
       <div class="board-shell">
         <canvas id="board" width="1100" height="1100"></canvas>
-        <div class="winner" id="winner"><div class="win-card"><div class="win-icon">🏆</div><div class="win-title" id="winTitle"></div><div class="win-desc" id="winDesc"></div><button id="winnerNew">새 게임 시작</button></div></div>
+        <div class="winner" id="winner"><div class="win-card">
+          <div class="victory-gentleman" id="victoryGentleman" aria-hidden="true">
+            <div class="vg-spark s1">✦</div><div class="vg-spark s2">✧</div><div class="vg-spark s3">✦</div>
+            <div class="vg-hair"></div><div class="vg-head"></div>
+            <div class="vg-eye left"></div><div class="vg-eye right"></div><div class="vg-smile"></div>
+            <div class="vg-body"></div><div class="vg-shirt"></div><div class="vg-bow"></div>
+            <div class="vg-arm left"></div><div class="vg-arm right"></div><div class="vg-hand"></div>
+            <div class="vg-stone"></div>
+          </div>
+          <div class="win-title" id="winTitle"></div>
+          <div class="win-desc" id="winDesc">승리했습니다!</div>
+          <button id="winnerNew">새 게임 시작</button>
+        </div></div>
       </div>
     </section>
 
     <section class="panel team-panel white" id="whitePanel">
       <div class="team-head"><div class="mini white"></div><div><div class="team-name" id="whitePanelName">백돌 팀</div><div class="team-state" id="whitePanelState">대기 중</div></div></div>
+      <div class="character-box">
+        <div class="character white-player" aria-hidden="true">
+          <div class="hair"></div><div class="head"></div>
+          <div class="eye left"></div><div class="eye right"></div><div class="smile"></div>
+          <div class="body"></div><div class="arm"></div><div class="held-stone"></div>
+        </div>
+        <div class="character-text"><strong>백돌 기사</strong>멋진 방어를 부탁해!</div>
+      </div>
+      <div class="timer-card" id="whiteTimerCard">
+        <div class="timer-label">남은 시간</div>
+        <div class="timer-value" id="whiteTimer">20</div>
+        <div class="timer-bar" id="whiteTimerBar"></div>
+      </div>
       <div class="turn-badge" id="whiteBadge">백돌 입력</div>
       <div class="pair-wrap"><div class="paren">(</div><input class="pair-input" id="whiteInput" placeholder="2,3" disabled><div class="paren">)</div></div>
       <button class="place-btn" id="whitePlace" disabled>돌 놓기</button>
@@ -225,6 +464,7 @@ canvas{
         <button class="key special" data-action="clear" disabled>C</button><button class="key special" data-action="back" disabled>⌫</button><button class="key enter" data-action="enter" disabled>입력</button>
       </div>
       <div class="msg" id="whiteMsg">상대 차례입니다.</div>
+      <div class="duplicate-lamp" id="whiteDuplicateLamp">이미 돌이 있는 순서쌍입니다!</div>
       <div class="history-title">백돌 착수 기록</div>
       <div class="history" id="whiteHistory"><div class="history-empty">기록 없음</div></div>
       <div class="utility"><button id="soundBtn">🔊 소리</button><button class="danger" id="rulesBtn">범위 −10~10</button></div>
@@ -240,6 +480,9 @@ const MIN=-10,MAX=10,PAD=86,LEFT=PAD,RIGHT=canvas.width-PAD,TOP=PAD,BOTTOM=canva
 const CELL=(RIGHT-LEFT)/(MAX-MIN),OX=LEFT+(0-MIN)*CELL,OY=BOTTOM-(0-MIN)*CELL;
 const board=new Map(),moves=[];
 let current="black",gameOver=false,winning=[],blackName="흑돌 팀",whiteName="백돌 팀",soundOn=true;
+const TURN_LIMIT=20;
+let timeLeft=TURN_LIMIT;
+let timerId=null;
 const inputs={black:$("blackInput"),white:$("whiteInput")};
 const panels={black:$("blackPanel"),white:$("whitePanel")};
 const key=(x,y)=>`${x},${y}`,cx=x=>LEFT+(x-MIN)*CELL,cy=y=>BOTTOM-(y-MIN)*CELL;
@@ -307,14 +550,14 @@ function getWin(x,y,p){
     // 기본 승리: 같은 돌이 5개 이상 연속
     if(line.length>=5) return line;
 
-    // 추가 승리: 같은 돌 4개가 연속이고 양쪽 끝이 모두 비어 있는 '열린 4'
+    // 추가 승리: 같은 돌 4개가 연속이고 양쪽 끝 중 한 곳 이상이 상대 돌이나 판 끝에 막히지 않은 경우
     if(line.length===4){
       const [fx,fy]=forwardEnd;
       const [bx,by]=backwardEnd;
       const forwardOpen=isInside(fx,fy) && !board.has(key(fx,fy));
       const backwardOpen=isInside(bx,by) && !board.has(key(bx,by));
 
-      if(forwardOpen && backwardOpen) return line;
+      if(forwardOpen || backwardOpen) return line;
     }
   }
   return [];
@@ -327,23 +570,92 @@ function enablePanel(p,on){
   inputs[p].disabled=!on;$(p+"Place").disabled=!on;panels[p].classList.toggle("active",on);
   panels[p].querySelectorAll(".key").forEach(b=>b.disabled=!on)
 }
-function updateUI(){
+
+function renderTimer(){
+  for(const p of ["black","white"]){
+    const active = p===current && !gameOver;
+    const value = active ? timeLeft : TURN_LIMIT;
+    $(p+"Timer").textContent = value;
+    $(p+"TimerBar").style.transform = `scaleX(${active ? Math.max(0,timeLeft/TURN_LIMIT) : 1})`;
+    $(p+"TimerCard").classList.toggle("warning",active && timeLeft<=5);
+  }
+}
+function stopTimer(){
+  if(timerId!==null){
+    clearInterval(timerId);
+    timerId=null;
+  }
+}
+function startTurnTimer(){
+  stopTimer();
+  if(gameOver) return;
+  timeLeft=TURN_LIMIT;
+  renderTimer();
+  timerId=setInterval(()=>{
+    if(gameOver){stopTimer();return;}
+    timeLeft-=1;
+    renderTimer();
+    if(timeLeft<=0){
+      stopTimer();
+      const timedOut=current;
+      inputs[timedOut].value="";
+      setMsg(timedOut,"시간 초과! 상대 팀 차례로 넘어갑니다.","error");
+      current=timedOut==="black"?"white":"black";
+      updateUI(false);
+      startTurnTimer();
+      inputs[current].focus();
+    }
+  },1000);
+}
+
+function updateUI(restartTimer=true){
   $("blackPanelName").textContent=$("blackScoreName").textContent=blackName;
   $("whitePanelName").textContent=$("whiteScoreName").textContent=whiteName;
   const blackTurn=current==="black"&&!gameOver;
   enablePanel("black",blackTurn);enablePanel("white",!blackTurn&&!gameOver);
   $("blackPanelState").textContent=$("blackScoreState").textContent=gameOver?(current==="black"?"승리!":"경기 종료"):(blackTurn?"현재 차례":"대기 중");
   $("whitePanelState").textContent=$("whiteScoreState").textContent=gameOver?(current==="white"?"승리!":"경기 종료"):(!blackTurn?"현재 차례":"대기 중");
-  if(!gameOver){setMsg(current,"좌표를 입력하세요.");setMsg(current==="black"?"white":"black","상대 차례입니다.")}
+  if(!gameOver){
+    setMsg(current,"좌표를 입력하세요.");
+    setMsg(current==="black"?"white":"black","상대 차례입니다.");
+  }
+  renderTimer();
+  if(restartTimer && !gameOver) startTurnTimer();
+  if(gameOver) stopTimer();
 }
+
+function showDuplicateWarning(player,x,y){
+  const panel=panels[player];
+  const lamp=$(player+"DuplicateLamp");
+
+  panel.classList.remove("duplicate-warning");
+  lamp.classList.remove("show");
+  void panel.offsetWidth;
+  void lamp.offsetWidth;
+  panel.classList.add("duplicate-warning");
+  lamp.classList.add("show");
+
+  setMsg(player,`(${x}, ${y})에는 이미 돌이 놓여 있습니다.`,"error");
+
+  window.setTimeout(()=>{
+    panel.classList.remove("duplicate-warning");
+    lamp.classList.remove("show");
+  },1800);
+}
+
 function place(p){
   if(gameOver||p!==current)return;
   try{
     const{x,y}=parsePair(inputs[p].value);
-    if(board.has(key(x,y)))throw Error(`(${x}, ${y})에는 이미 돌이 있습니다.`);
+    if(board.has(key(x,y))){
+      showDuplicateWarning(p,x,y);
+      inputs[p].select();
+      return;
+    }
     board.set(key(x,y),p);moves.push({x,y,player:p});const w=getWin(x,y,p);
-    if(w.length>=5){winning=w;gameOver=true;draw();renderHistory();updateUI();$("winTitle").textContent=`${nameOf(p)} 승리!`;
-      $("winDesc").textContent="승리했습니다!";
+    if(w.length>0){winning=w;gameOver=true;stopTimer();draw();renderHistory();updateUI(false);$("victoryGentleman").classList.toggle("white-win",p==="white");
+      $("winTitle").textContent=`${nameOf(p)} 승리!`;
+      $("winDesc").textContent="멋진 승리입니다!";
       $("winner").classList.add("show");
       setMsg(p,`${nameOf(p)} 승리!`,"success");
       return}
@@ -355,6 +667,7 @@ function undo(){
   const m=moves.pop();board.delete(key(m.x,m.y));current=m.player;gameOver=false;winning=[];$("winner").classList.remove("show");draw();renderHistory();updateUI();setMsg(current,`(${m.x}, ${m.y})를 되돌렸습니다.`);inputs[current].focus()
 }
 function openNew(){
+  stopTimer();
   $("startBlack").value=blackName;$("startWhite").value=whiteName;$("startModal").classList.remove("hidden")
 }
 function reset(){
